@@ -1,4 +1,7 @@
+
 plugins {
+    id 'java'
+    id 'base'
     id 'eclipse'
     id 'idea'
     id 'maven-publish'
@@ -7,29 +10,78 @@ plugins {
 
 version = mod_version
 group = mod_group_id
-base { archivesName = mod_id }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+base {
+    archivesName = mod_id
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
 
 minecraft {
     mappings channel: 'official', version: minecraft_version
     copyIdeResources = true
+
     runs {
-        configureEach { workingDirectory project.file('run'); property 'forge.logging.console.level', 'info'; mods { "${mod_id}" { source sourceSets.main } } }
+        configureEach {
+            workingDirectory project.file('run')
+            property 'forge.logging.console.level', 'info'
+
+            mods {
+                "${mod_id}" {
+                    source sourceSets.main
+                }
+            }
+        }
+
         client {}
-        server { args '--nogui' }
+
+        server {
+            args '--nogui'
+        }
     }
 }
 
-repositories { mavenCentral() }
-dependencies { minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}" }
-
-sourceSets.main.resources { srcDir 'src/generated/resources' }
-
-processResources {
-    var replaceProperties = [mod_id: mod_id, mod_name: mod_name, mod_version: mod_version, minecraft_version: minecraft_version, forge_version: forge_version]
-    inputs.properties replaceProperties
-    filesMatching(['META-INF/mods.toml']) { expand replaceProperties }
+repositories {
+    mavenCentral()
 }
 
-jar { manifest { attributes(['Specification-Title': mod_name, 'Specification-Vendor': 'UltimateOresCars', 'Specification-Version': '1', 'Implementation-Title': project.name, 'Implementation-Version': project.jar.archiveVersion]) } }
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+}
+
+sourceSets.main.resources {
+    srcDir 'src/generated/resources'
+}
+
+processResources {
+    var replaceProperties = [
+        mod_id: mod_id,
+        mod_name: mod_name,
+        mod_version: mod_version,
+        minecraft_version: minecraft_version,
+        forge_version: forge_version
+    ]
+
+    inputs.properties replaceProperties
+
+    filesMatching(['META-INF/mods.toml']) {
+        expand replaceProperties
+    }
+}
+
+jar {
+    manifest {
+        attributes([
+            'Specification-Title': mod_name,
+            'Specification-Vendor': 'UltimateOresCars',
+            'Specification-Version': '1',
+            'Implementation-Title': project.name,
+            'Implementation-Version': project.jar.archiveVersion
+        ])
+    }
+}
+
