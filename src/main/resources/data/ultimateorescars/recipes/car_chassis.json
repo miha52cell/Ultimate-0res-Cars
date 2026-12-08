@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WWW",
+    "IEI",
+    "WWW"
+  ],
+  "key": {
+    "W": {
+      "item": "ultimateorescars:wheel"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "E": {
+      "item": "ultimateorescars:engine"
+    }
+  },
+  "result": {
+    "id": "ultimateorescars:car_chassis"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredient": {
+    "item": "ultimateorescars:rainbow_ore"
+  },
+  "result": {
+    "id": "ultimateorescars:rainbow_ingot"
+  }
+}

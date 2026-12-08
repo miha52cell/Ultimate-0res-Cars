@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="[66,)"
+license="MIT"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+authors="Mod created with ChatGPT"
+description="""Adds six ores, ingots, mining gear, suit collectibles, fuel items, garage parts and rideable rail-cars.
+Prototype note: the first release uses rideable minecart physics for the car items; custom car bodies, steering and a full fuel-consuming vehicle entity are planned for a later update.""" 
+
+[[dependencies.${mod_id}]]
+modId="forge"
+mandatory=true
+versionRange="[66.1.11,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.${mod_id}]]
+modId="minecraft"
+mandatory=true
+versionRange="[26.3,26.4)"
+ordering="NONE"
+side="BOTH"
